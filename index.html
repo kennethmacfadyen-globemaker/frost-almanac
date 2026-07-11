@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Frost Almanac — your garden's two most important dates, computed from ten years of real weather</title>
+<meta name="description" content="Enter your town and get your last and first frost dates computed from a decade of real temperature records, a 16-day frost outlook, and a sowing calendar for 29 crops keyed to your garden — not your country.">
+<link rel="canonical" href="https://kennethmacfadyen-globemaker.github.io/frost-almanac/">
+<meta property="og:title" content="The Frost Almanac — sow by your garden's real frost dates">
+<meta property="og:description" content="Frost dates from ten years of records, a 16-day frost outlook, and a personalised sowing calendar for 29 crops. Works anywhere on Earth.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How are my frost dates calculated?","acceptedAnswer":{"@type":"Answer","text":"The Almanac fetches ten years of daily minimum temperatures for your coordinates from the Open-Meteo historical archive (ERA5 reanalysis data), finds the last spring and first autumn air frost in each year, and gives you the average alongside a cautious date one standard deviation later. Everything is computed live in your browser."}},
+{"@type":"Question","name":"Does it work outside the UK?","acceptedAnswer":{"@type":"Answer","text":"Yes — anywhere on Earth, including the southern hemisphere, where the seasons are handled properly. Frost-free climates are recognised and told so."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Your frost dates, the 16-day outlook and a six-crop starter calendar are free. The full almanac — all 29 crops, month-by-month jobs and a printable year planner — is a single £5 unlock."}}]}
+</script>
+</head>
+<body>
+
+<!-- ======= MASTHEAD ======= -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-date" id="masthead-date">Est. MMXXVI</span>
+    <a class="masthead-title" href="./">The Frost Almanac</a>
+    <nav class="masthead-nav">
+      <a href="#method">Method</a>
+      <a href="#almanac">The full almanac</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <svg class="layer layer-back" data-speed="0.12" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="var(--moss-pale)" stroke-width="1.5">
+        <path d="M310 520 C 300 380, 340 300, 330 180 M330 180 c -30 40 -60 44 -78 40 c 6 -30 40 -52 78 -40 z M330 180 c 28 34 58 36 74 30 c -8 -28 -40 -46 -74 -30 z M322 300 c -26 34 -54 36 -70 32 c 6 -28 36 -48 70 -32 z M322 300 c 26 30 52 32 66 28 c -6 -26 -34 -44 -66 -28 z"/>
+        <path d="M70 520 C 80 420, 50 360, 62 260 M62 260 c 24 30 50 32 64 28 c -6 -26 -32 -44 -64 -28 z M62 260 c -22 26 -46 28 -60 24 c 6 -24 30 -40 60 -24 z"/>
+      </g>
+    </svg>
+    <svg class="layer layer-mid" data-speed="0.26" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="var(--moss)" stroke-width="2">
+        <path d="M200 520 C 195 400, 215 330, 205 210"/>
+        <path d="M205 210 c -34 44 -68 48 -88 44 c 8 -34 46 -58 88 -44 z"/>
+        <path d="M207 260 c 32 38 64 40 82 34 c -8 -32 -44 -50 -82 -34 z"/>
+        <path d="M206 330 c -30 38 -60 40 -78 36 c 8 -32 42 -52 78 -36 z"/>
+        <path d="M207 390 c 28 34 56 36 72 30 c -8 -28 -38 -46 -72 -30 z"/>
+      </g>
+      <g fill="var(--moss)">
+        <circle cx="205" cy="200" r="5"/>
+        <circle cx="188" cy="184" r="3.5"/><circle cx="222" cy="184" r="3.5"/>
+        <circle cx="196" cy="170" r="2.5"/><circle cx="214" cy="170" r="2.5"/>
+      </g>
+    </svg>
+    <svg class="layer layer-front" data-speed="0.45" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="var(--rust)" stroke-width="2">
+        <path d="M120 520 C 118 440, 132 400, 126 330"/>
+        <path d="M126 330 c 0 -26 -10 -40 -2 -62 c 10 20 4 40 2 62 z"/>
+        <g stroke-width="1.5">
+          <path d="M126 330 l -16 -20 M126 322 l 14 -18 M126 312 l -12 -16 M126 302 l 10 -14"/>
+        </g>
+      </g>
+      <g stroke="var(--ink)" stroke-width="1.2" opacity=".8">
+        <path d="M60 120 l 12 0 M66 114 l 0 12 M62 116 l 8 8 M70 116 l -8 8" />
+        <path d="M330 90 l 10 0 M335 85 l 0 10 M331.5 86.5 l 7 7 M338.5 86.5 l -7 7" />
+        <path d="M300 440 l 12 0 M306 434 l 0 12 M302 436 l 8 8 M310 436 l -8 8" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-copy">
+    <p class="overline">A gardener's calculator, in the manner of an almanac</p>
+    <h1>Every garden keeps two dates secret.<br><span class="accent">This finds yours.</span></h1>
+    <p class="lede">The last frost of spring and the first frost of autumn decide everything you sow. Most calendars guess them for an entire country. The Almanac reads <em>ten years of real temperature records for your coordinates</em> and builds your sowing year from what actually happens in your garden's air.</p>
+
+    <form id="place-form" class="place-form" autocomplete="off">
+      <label class="place-label" for="place-input">Where do you garden?</label>
+      <div class="place-box">
+        <input id="place-input" type="text" placeholder="Town or village — try “Harrogate” or “Portland”" aria-label="Town or city">
+        <button type="submit" id="place-btn">Consult</button>
+      </div>
+      <ul id="place-suggest" class="place-suggest" hidden></ul>
+      <p class="place-hint">Free · No sign-up · Works anywhere on Earth · Computed in your browser</p>
+    </form>
+  </div>
+</section>
+
+<!-- ======= RESULT ======= -->
+<main id="result" class="result" hidden>
+  <div id="result-status" class="result-status" hidden></div>
+
+  <div id="result-body" hidden>
+    <div class="rule-label"><span>№ 1 — Your frost dates</span></div>
+    <section class="dates-panel">
+      <div class="dates-head">
+        <h2 id="place-name"></h2>
+        <p class="muted" id="place-meta"></p>
+      </div>
+      <div class="dates-grid">
+        <div class="date-card">
+          <p class="date-kicker">Last spring frost</p>
+          <p class="date-big" id="last-frost">—</p>
+          <p class="date-sub" id="last-frost-sub"></p>
+        </div>
+        <div class="date-card">
+          <p class="date-kicker">First autumn frost</p>
+          <p class="date-big" id="first-frost">—</p>
+          <p class="date-sub" id="first-frost-sub"></p>
+        </div>
+        <div class="date-card">
+          <p class="date-kicker">Growing season</p>
+          <p class="date-big" id="season-len">—</p>
+          <p class="date-sub" id="season-sub"></p>
+        </div>
+      </div>
+      <p class="dates-note" id="dates-note"></p>
+    </section>
+
+    <div class="rule-label"><span>№ 2 — The next sixteen days</span></div>
+    <section class="outlook">
+      <p id="outlook-verdict" class="outlook-verdict"></p>
+      <div class="outlook-strip" id="outlook-strip"></div>
+      <p class="muted small">Nights at or below 0 °C are marked ✳. Nights below 3 °C — ground-frost territory for tender seedlings — are shaded.</p>
+    </section>
+
+    <div class="rule-label"><span>№ 3 — Your sowing year</span></div>
+    <section class="calendar">
+      <div class="cal-legend">
+        <span><i class="sw sw-si"></i>Sow under cover</span>
+        <span><i class="sw sw-so"></i>Sow outside</span>
+        <span><i class="sw sw-po"></i>Plant out</span>
+        <span><i class="sw sw-h"></i>Harvest</span>
+      </div>
+      <div id="cal-chart" class="cal-chart"></div>
+
+      <div id="cal-lock" class="cal-lock">
+        <div class="lock-rule"></div>
+        <h3>Twenty-three more crops await</h3>
+        <p>The free almanac shows six staples. The full edition adds the other twenty-three — brassicas, alliums, roots, herbs — plus a <em>“this month in your garden”</em> job list and a printable year planner laid out for the potting-shed wall.</p>
+        <button class="btn-ink" id="unlock-btn">Open the full almanac — £5, once</button>
+        <p class="muted small">One payment, this device, permanently. An honour-system product by one person.</p>
+      </div>
+
+      <div id="month-jobs" class="month-jobs" hidden>
+        <h3 id="month-jobs-title"></h3>
+        <ul id="month-jobs-list"></ul>
+        <div class="cal-actions">
+          <button class="btn-ink" id="print-btn">Print the year planner</button>
+          <button class="btn-ghost" id="again-btn">Consult another place</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ======= METHOD ======= -->
+<section class="method" id="method">
+  <div class="rule-label"><span>The method</span></div>
+  <div class="method-grid">
+    <div class="method-item">
+      <p class="method-num">i.</p>
+      <h3>Ten years of real nights</h3>
+      <p>We fetch every daily minimum temperature recorded for your coordinates since 2016 — some 3,650 nights — from the Open-Meteo archive of ERA5 reanalysis data, the same dataset climatologists use.</p>
+    </div>
+    <div class="method-item">
+      <p class="method-num">ii.</p>
+      <h3>Your dates, with honesty</h3>
+      <p>From each year we take the last spring and first autumn air frost, then give you the average <em>and</em> a cautious date one standard deviation later. Frost is a gambler; we show you the odds rather than a single bet.</p>
+    </div>
+    <div class="method-item">
+      <p class="method-num">iii.</p>
+      <h3>A calendar, not a table</h3>
+      <p>Twenty-nine crops are keyed to your dates — sow indoors eight weeks before your last frost, plant garlic around your first — so the whole year rearranges itself around your garden. Southern hemisphere handled properly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PRICING ======= -->
+<section class="almanac-offer" id="almanac">
+  <div class="offer-card">
+    <p class="overline">The full almanac</p>
+    <h2>Five pounds, once.<br>Sown for good.</h2>
+    <div class="offer-cols">
+      <ul>
+        <li>All twenty-nine crops on your calendar</li>
+        <li>“This month in your garden” — a living job list</li>
+        <li>A printable year planner for the shed wall</li>
+        <li>Every place you ever look up, unlocked</li>
+      </ul>
+      <ul>
+        <li>Frost dates &amp; 16-day outlook stay free, always</li>
+        <li>No account. No email. Nothing tracked.</li>
+        <li>Paid the honest way, via Buy&nbsp;Me&nbsp;a&nbsp;Coffee</li>
+        <li>Can’t spare it? <a href="https://docs.google.com/forms/d/e/1FAIpQLSe-93kY-jagA7ZB-U9bLWbA0I6XwmINco6NWrNfkGln5kHT_w/viewform?usp=dialog" target="_blank" rel="noopener">Write to me</a> — I’ll unlock you anyway.</li>
+      </ul>
+    </div>
+    <button class="btn-ink big" id="offer-unlock-btn">Open the full almanac — £5</button>
+  </div>
+</section>
+
+<!-- ======= FOOTER / COLOPHON ======= -->
+<footer class="colophon">
+  <div class="colophon-inner">
+    <p class="colophon-mark">❧</p>
+    <p><strong>The Frost Almanac</strong> is made by <a href="https://kennethmacfadyen-globemaker.github.io/" target="_blank" rel="noopener">Kenneth (globemaker)</a> and computed from open data:
+    weather &amp; climate by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC-BY 4.0, ERA5 © Copernicus/ECMWF).
+    Timings are honest guidance, not gospel — your soil, slope and walls all have opinions.</p>
+    <p class="small"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe-93kY-jagA7ZB-U9bLWbA0I6XwmINco6NWrNfkGln5kHT_w/viewform?usp=dialog" target="_blank" rel="noopener">Send a note</a> · <a href="https://www.buymeacoffee.com/globemaker" target="_blank" rel="noopener">Buy the gardener a coffee</a></p>
+    <p class="small">City papers: <a href="cities/london.html">London</a> · <a href="cities/manchester.html">Manchester</a> · <a href="cities/edinburgh.html">Edinburgh</a> · <a href="cities/bristol.html">Bristol</a> · <a href="cities/cardiff.html">Cardiff</a> · <a href="cities/dublin.html">Dublin</a> · <a href="cities/new-york.html">New York</a> · <a href="cities/chicago.html">Chicago</a> · <a href="cities/denver.html">Denver</a> · <a href="cities/seattle.html">Seattle</a> · <a href="cities/toronto.html">Toronto</a> · <a href="cities/vancouver.html">Vancouver</a> · <a href="cities/melbourne.html">Melbourne</a> · <a href="cities/christchurch.html">Christchurch</a></p>
+  </div>
+</footer>
+
+<!-- ======= UNLOCK ======= -->
+<div class="veil" id="unlock-veil" hidden>
+  <div class="veil-card" role="dialog" aria-modal="true" aria-labelledby="veil-title">
+    <button class="veil-close" id="veil-close" aria-label="Close">×</button>
+    <p class="overline">The full almanac</p>
+    <h3 id="veil-title">Five pounds, once</h3>
+    <p>All twenty-nine crops, the monthly job list, and the printable planner — on this device, for good.</p>
+    <ol class="veil-steps">
+      <li>Chip in £5 by card or Apple&nbsp;Pay — it opens in a new tab</li>
+      <li>Return here and press unlock</li>
+    </ol>
+    <a class="btn-ink" href="https://www.buymeacoffee.com/globemaker" target="_blank" rel="noopener">1 · Chip in £5</a>
+    <button class="btn-ghost" id="veil-confirm">2 · I’ve paid — unlock</button>
+    <p class="muted small">An honour system, plainly. Paid before on another device? The same button works.</p>
+  </div>
+</div>
+
+<script src="crops.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

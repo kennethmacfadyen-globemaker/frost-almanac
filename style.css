@@ -1,0 +1,272 @@
+/* The Frost Almanac — editorial styles. Paper, ink, moss, rust. */
+:root {
+  --paper: #f6f1e5;
+  --paper-deep: #efe8d6;
+  --ink: #26241f;
+  --ink-soft: #5b564a;
+  --moss: #4a5d3a;
+  --moss-pale: #a9b598;
+  --rust: #b4552d;
+  --gold: #c9a227;
+  --hairline: #d8d0bd;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; margin: 0 0 .5em; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+a { color: var(--moss); text-decoration-color: var(--moss-pale); text-underline-offset: 3px; }
+a:hover { color: var(--rust); }
+.muted { color: var(--ink-soft); }
+.small { font-size: .85rem; }
+em { font-style: italic; }
+.accent { color: var(--moss); font-style: italic; }
+.overline {
+  font-family: var(--font-body); font-size: .78rem; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--rust); margin-bottom: 14px;
+}
+
+/* ---- Masthead ---- */
+.masthead { border-bottom: 1px solid var(--hairline); background: var(--paper); position: relative; z-index: 5; }
+.masthead-inner {
+  max-width: 1080px; margin: 0 auto; padding: 16px 24px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+}
+.masthead-date { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.masthead-title {
+  font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;
+  color: var(--ink); text-decoration: none; letter-spacing: .01em;
+}
+.masthead-nav { display: flex; gap: 22px; }
+.masthead-nav a { font-size: .92rem; text-decoration: none; border-bottom: 1px solid transparent; }
+.masthead-nav a:hover { border-bottom-color: var(--rust); }
+
+/* ---- Hero ---- */
+.hero {
+  max-width: 1080px; margin: 0 auto; padding: 84px 24px 96px;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+  gap: 40px; align-items: center; position: relative; overflow: visible;
+}
+.hero-art { position: relative; height: 480px; order: 2; }
+.hero-art .layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.hero-copy { order: 1; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 450; }
+.lede { font-size: 1.18rem; color: var(--ink-soft); max-width: 34em; margin: 20px 0 34px; }
+.lede em { color: var(--ink); }
+
+.place-label {
+  display: block; font-family: var(--font-display); font-size: 1.05rem;
+  font-style: italic; margin-bottom: 10px;
+}
+.place-box {
+  display: flex; border: 1.5px solid var(--ink); background: #fffdf7;
+  box-shadow: 4px 4px 0 var(--paper-deep);
+}
+#place-input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  font-family: var(--font-body); font-size: 1.08rem; padding: 14px 16px; color: var(--ink);
+}
+#place-input::placeholder { color: #a39b88; font-style: italic; }
+#place-btn {
+  border: none; border-left: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-family: var(--font-display); font-size: 1rem; letter-spacing: .04em;
+  padding: 0 26px; cursor: pointer; transition: background .15s;
+}
+#place-btn:hover { background: var(--moss); }
+#place-btn:disabled { background: var(--ink-soft); cursor: wait; }
+.place-form { position: relative; max-width: 480px; }
+.place-suggest {
+  position: absolute; left: 0; right: 0; z-index: 30; margin: 4px 0 0; padding: 4px;
+  list-style: none; background: #fffdf7; border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--paper-deep); max-height: 250px; overflow-y: auto;
+}
+.place-suggest li { padding: 9px 12px; cursor: pointer; }
+.place-suggest li:hover, .place-suggest li.active { background: var(--paper-deep); }
+.place-suggest .sub { color: var(--ink-soft); font-size: .85rem; }
+.place-hint { margin-top: 12px; font-size: .82rem; color: var(--ink-soft); letter-spacing: .02em; }
+
+/* ---- Rule labels ---- */
+.rule-label { display: flex; align-items: center; gap: 16px; margin: 56px 0 22px; }
+.rule-label::before, .rule-label::after { content: ""; flex: 1; border-top: 1px solid var(--hairline); }
+.rule-label span {
+  font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---- Result ---- */
+.result { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; }
+.result-status {
+  border: 1.5px solid var(--ink); background: #fffdf7; box-shadow: 4px 4px 0 var(--paper-deep);
+  padding: 22px; text-align: center; font-style: italic; margin-top: 40px;
+}
+.result-status.error { color: var(--rust); }
+.quill {
+  display: inline-block; width: 14px; height: 14px; border: 2px solid var(--hairline);
+  border-top-color: var(--moss); border-radius: 50%; margin-right: 10px; vertical-align: -2px;
+  animation: turn .9s linear infinite;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+
+.dates-panel { }
+.dates-head h2 { font-size: 1.9rem; margin-bottom: 2px; }
+.dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.5px solid var(--ink); background: #fffdf7; box-shadow: 6px 6px 0 var(--paper-deep); }
+.date-card { padding: 26px 24px 20px; text-align: center; }
+.date-card + .date-card { border-left: 1px solid var(--hairline); }
+.date-kicker { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+.date-big { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 550; margin: 0 0 8px; color: var(--moss); }
+.date-sub { font-size: .86rem; color: var(--ink-soft); margin: 0; }
+.dates-note { margin-top: 14px; font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+
+/* ---- Outlook strip ---- */
+.outlook-verdict { font-family: var(--font-display); font-size: 1.25rem; font-style: italic; }
+.outlook-strip {
+  display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; margin: 14px 0 10px;
+}
+.day-cell {
+  border: 1px solid var(--hairline); background: #fffdf7; text-align: center;
+  padding: 8px 2px 6px; min-width: 0;
+}
+.day-cell .d { font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); display: block; }
+.day-cell .t { font-family: var(--font-display); font-size: .95rem; display: block; margin-top: 2px; }
+.day-cell.chill { background: var(--paper-deep); }
+.day-cell.frost { background: #e9ddc8; border-color: var(--rust); }
+.day-cell.frost .t { color: var(--rust); font-weight: 600; }
+
+/* ---- Calendar chart ---- */
+.cal-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .85rem; color: var(--ink-soft); margin-bottom: 14px; }
+.cal-legend .sw { display: inline-block; width: 22px; height: 9px; margin-right: 7px; vertical-align: 1px; }
+.sw-si { background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 7px); }
+.sw-so { background: var(--moss-pale); }
+.sw-po { background: var(--moss); }
+.sw-h { background: var(--rust); }
+
+.cal-chart { border: 1.5px solid var(--ink); background: #fffdf7; box-shadow: 6px 6px 0 var(--paper-deep); padding: 18px 18px 8px; overflow-x: auto; }
+.cal-months { display: grid; grid-template-columns: 150px repeat(12, 1fr); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--hairline); padding-bottom: 6px; }
+.cal-months span { text-align: center; }
+.cal-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; border-bottom: 1px solid var(--paper-deep); }
+.cal-row:last-child { border-bottom: none; }
+.cal-name { font-size: .92rem; padding: 9px 8px 9px 0; }
+.cal-name .grp { display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.cal-track { position: relative; height: 30px; }
+.cal-gridlines { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, 1fr); }
+.cal-gridlines i { border-left: 1px solid var(--paper-deep); }
+.cal-bar { position: absolute; height: 8px; border-radius: 1px; }
+.cal-bar.si { background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 7px); top: 3px; }
+.cal-bar.so { background: var(--moss-pale); top: 3px; }
+.cal-bar.po { background: var(--moss); top: 12px; }
+.cal-bar.h { background: var(--rust); top: 21px; }
+.cal-today { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1.5px dashed var(--ink-soft); }
+.cal-today::after { content: "today"; position: absolute; top: -2px; left: 4px; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---- Lock ---- */
+.cal-lock { text-align: center; padding: 36px 24px 8px; max-width: 560px; margin: 0 auto; }
+.lock-rule { width: 60px; border-top: 2px solid var(--rust); margin: 0 auto 22px; }
+.cal-lock h3 { font-size: 1.6rem; }
+.cal-lock p { color: var(--ink-soft); }
+
+/* ---- Month jobs ---- */
+.month-jobs { margin-top: 34px; }
+.month-jobs h3 { font-size: 1.5rem; }
+.month-jobs ul { list-style: none; padding: 0; margin: 0 0 24px; columns: 2; column-gap: 40px; }
+.month-jobs li { padding: 7px 0; border-bottom: 1px solid var(--paper-deep); break-inside: avoid; }
+.month-jobs li .verb { font-family: var(--font-display); font-style: italic; color: var(--moss); }
+.cal-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---- Buttons ---- */
+.btn-ink, .btn-ghost {
+  font-family: var(--font-display); font-size: 1rem; letter-spacing: .03em;
+  padding: 13px 26px; cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn-ink { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--paper-deep); }
+.btn-ink:hover { background: var(--moss); border-color: var(--moss); color: var(--paper); }
+.btn-ink.big { font-size: 1.12rem; padding: 15px 34px; }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn-ghost:hover { background: var(--paper-deep); color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+
+/* ---- Method ---- */
+.method { max-width: 1080px; margin: 0 auto; padding: 30px 24px 20px; }
+.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.method-num { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: var(--rust); margin-bottom: 4px; }
+.method-item h3 { font-size: 1.25rem; }
+.method-item p { font-size: .95rem; color: var(--ink-soft); }
+
+/* ---- Offer ---- */
+.almanac-offer { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+.offer-card {
+  border: 1.5px solid var(--ink); background: #fffdf7; box-shadow: 8px 8px 0 var(--paper-deep);
+  padding: 46px clamp(24px, 6vw, 64px); text-align: center;
+}
+.offer-card h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.offer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; text-align: left; max-width: 760px; margin: 26px auto 34px; }
+.offer-cols ul { list-style: none; padding: 0; margin: 0; }
+.offer-cols li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid var(--paper-deep); font-size: .98rem; }
+.offer-cols li::before { content: "❧"; position: absolute; left: 0; color: var(--moss); }
+
+/* ---- Colophon ---- */
+.colophon { border-top: 1px solid var(--hairline); background: var(--paper-deep); }
+.colophon-inner { max-width: 760px; margin: 0 auto; padding: 40px 24px 56px; text-align: center; font-size: .92rem; color: var(--ink-soft); }
+.colophon-mark { font-size: 1.6rem; color: var(--moss); margin-bottom: 10px; }
+
+/* ---- Veil (modal) ---- */
+.veil {
+  position: fixed; inset: 0; background: rgba(38, 36, 31, .5); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.veil[hidden] { display: none; }
+.veil-card {
+  background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 8px 8px 0 rgba(0,0,0,.25);
+  padding: 36px; max-width: 430px; width: 100%; position: relative; text-align: center;
+}
+.veil-close { position: absolute; top: 8px; right: 14px; background: none; border: none; font-size: 1.7rem; cursor: pointer; color: var(--ink-soft); }
+.veil-steps { text-align: left; margin: 0 auto 20px; padding-left: 24px; color: var(--ink-soft); max-width: 320px; }
+.veil-card .btn-ink, .veil-card .btn-ghost { display: block; width: 100%; margin-bottom: 10px; }
+
+/* ---- Reveal on scroll ---- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Print: the year planner ---- */
+@media print {
+  .masthead-nav, .hero-art, .place-form, .outlook, .method, .almanac-offer,
+  .cal-lock, .cal-actions, .veil, .colophon .small, .rule-label:nth-of-type(2) { display: none !important; }
+  body { background: #fff; font-size: 9.5pt; }
+  .hero { padding: 0 0 8px; display: block; }
+  .hero h1, .lede, .overline { display: none; }
+  .dates-grid, .cal-chart, .offer-card { box-shadow: none; }
+  .cal-chart { border-width: 1px; }
+  .result { padding: 0; max-width: none; }
+  .month-jobs ul { columns: 3; }
+  .cal-track { height: 26px; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .masthead-inner { padding: 14px 18px 12px; flex-direction: column; align-items: center; gap: 6px; }
+  .masthead-title { font-size: 1.25rem; white-space: nowrap; }
+  .masthead-nav { gap: 22px; }
+  .masthead-nav a { font-size: .86rem; white-space: nowrap; }
+  .hero { grid-template-columns: 1fr; padding: 48px 24px 56px; }
+  .hero-art { display: none; }
+  .dates-grid { grid-template-columns: 1fr; }
+  .date-card + .date-card { border-left: none; border-top: 1px solid var(--hairline); }
+  .method-grid { grid-template-columns: 1fr; gap: 22px; }
+  .offer-cols { grid-template-columns: 1fr; }
+  .month-jobs ul { columns: 1; }
+  .outlook-strip { grid-template-columns: repeat(8, 1fr); }
+  .masthead-date { display: none; }
+}
